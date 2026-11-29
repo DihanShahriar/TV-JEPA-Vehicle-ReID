@@ -1,0 +1,23 @@
+# Core Deep Learning (Colab T4 compatible; install CUDA wheel on GPU machines)
+torch>=2.1.0
+torchvision>=0.16.0
+numpy>=1.24.0,<3.0.0
+scipy>=1.11.0
+
+# Detection & Multi-Object Tracking (YOLO + ByteTrack)
+ultralytics>=8.2.0
+lapx>=0.5.5
+opencv-python-headless>=4.8.0
+pillow>=10.0.0
+
+# Training, Config & Metrics
+pyyaml>=6.0.1
+tqdm>=4.66.0
+scikit-learn>=1.3.0
+matplotlib>=3.8.0
+
+# Web Application
+streamlit>=1.32.0
+
+# Testing
+pytest>=8.0.0

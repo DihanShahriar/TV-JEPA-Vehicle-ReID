@@ -1,0 +1,40 @@
+# Byte-compiled / Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Dataset & raw videos (never commit large CityFlow videos)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/database/*
+!data/database/.gitkeep
+*.avi
+*.mp4
+*.mov
+*.zip
+
+# Model checkpoints & large binaries
+checkpoints/*
+!checkpoints/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.weights
+
+# Generated plots / large artifacts (keep small JSON summaries if desired)
+results/*.png
+results/*.jpg
+
+# Streamlit & IDE
+.streamlit/secrets.toml
+.vscode/
+.idea/
+.DS_Store

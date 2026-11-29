@@ -1,0 +1,80 @@
+project:
+  name: TV-JEPA-Vehicle-ReID
+  title: Self-Supervised Video-Based Vehicle Re-Identification Using a Custom JEPA World Model
+  seed: 42
+
+paths:
+  cityflow_root: "E:/CityFlow dataset/AICity22_Track1_MTMC_Tracking"
+  colab_drive_root: "/content/drive/MyDrive/TV-JEPA-Vehicle-ReID"
+  processed_dir: "data/processed"
+  database_dir: "data/database"
+  checkpoints_dir: "checkpoints"
+  results_dir: "results"
+
+dataset:
+  name: "CityFlowV2 / AICity22 Track 1"
+  splits:
+    train_scenarios: ["S01", "S03", "S04"]       # 36 cameras, 184 GT IDs (labels NOT used in SSL training)
+    val_scenarios: ["S02", "S05"]               # 23 cameras, 482 GT IDs (completely excluded from training & tuning)
+    test_scenarios: ["S06"]                     # 6 cameras, no GT (qualitative testing only)
+  ssl_val_cameras: ["S01/c005", "S03/c015", "S04/c036", "S04/c037", "S04/c038", "S04/c039", "S04/c040"]
+  crop_size: 128                                # Spatial crop resolution (128x128) for lightweight T4 streaming
+  pad_ratio: 0.08
+  jpeg_quality: 90
+  min_tracklet_frames: 16                       # Minimum continuous frames to retain a vehicle tracklet
+
+detection_tracking:
+  yolo_weights: "yolov8n.pt"                    # Lightweight detector
+  vehicle_classes: [2, 3, 5, 7]                 # COCO: car, motorcycle, bus, truck
+  conf_threshold: 0.35
+  iou_threshold: 0.50
+  min_box_size: 16
+  tracker_config: "bytetrack.yaml"
+  use_roi_mask: true
+
+models:
+  embedding_dim: 256
+  tv_jepa:
+    window_frames: 16                           # Internal spatiotemporal window length processed as 3D tubelets
+    tubelet_size: [2, 16, 16]                   # (t, h, w) 3D spatiotemporal tubelet
+    embed_dim: 256
+    encoder_depth: 6
+    encoder_heads: 4
+    predictor_dim: 192
+    predictor_depth: 4
+    predictor_heads: 4
+    ema_momentum_start: 0.996
+    ema_momentum_end: 1.0
+    context_ratio: 0.5                          # Past/visible tubelets vs future/masked target tubelets
+    spatial_mask_ratio: 0.35
+  resnet50_temporal:
+    backbone: "resnet50"
+    pretrained_backbone: true
+    temporal_pooling: "mean"                    # Mean pooling over frame embeddings
+    proj_dim: 256
+  r3d_18:
+    backbone: "r3d_18"
+    pretrained_backbone: false
+    proj_dim: 256
+
+training:
+  epochs: 30
+  batch_size: 16                                # Safe for 16GB Colab T4 across all 3 models (esp. ResNet-50 2-view)
+  grad_accum_steps: 2                           # Effective batch size = 32
+  num_workers: 2
+  learning_rate: 3.0e-4
+  weight_decay: 0.05
+  amp: true                                     # Mixed precision for Colab T4 GPU
+  grad_clip: 1.0
+  save_every_epochs: 5
+
+evaluation:
+  metrics: ["rank1", "rank5", "mAP", "inference_time_ms"]
+  exclude_same_camera: true                     # Standard cross-camera Re-ID evaluation
+  batch_size: 64
+  warmup_iters: 10
+
+app:
+  top_k: 5
+  similarity_metric: "cosine"
+  default_model: "tv_jepa"

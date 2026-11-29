@@ -1,0 +1,195 @@
+{
+  "dataset_root": "E:\\CityFlow dataset\\AICity22_Track1_MTMC_Tracking",
+  "splits": {
+    "train": {
+      "exists": true,
+      "scenarios": {
+        "S01": {
+          "num_cameras": 5,
+          "cameras": [
+            "c001",
+            "c002",
+            "c003",
+            "c004",
+            "c005"
+          ],
+          "num_videos": 5,
+          "num_gt_files": 5,
+          "unique_vehicle_ids": 95,
+          "video_size_gb": 0.653
+        },
+        "S03": {
+          "num_cameras": 6,
+          "cameras": [
+            "c010",
+            "c011",
+            "c012",
+            "c013",
+            "c014",
+            "c015"
+          ],
+          "num_videos": 6,
+          "num_gt_files": 6,
+          "unique_vehicle_ids": 18,
+          "video_size_gb": 1.114
+        },
+        "S04": {
+          "num_cameras": 25,
+          "cameras": [
+            "c016",
+            "c017",
+            "c018",
+            "c019",
+            "c020",
+            "c021",
+            "c022",
+            "c023",
+            "c024",
+            "c025",
+            "c026",
+            "c027",
+            "c028",
+            "c029",
+            "c030",
+            "c031",
+            "c032",
+            "c033",
+            "c034",
+            "c035",
+            "c036",
+            "c037",
+            "c038",
+            "c039",
+            "c040"
+          ],
+          "num_videos": 25,
+          "num_gt_files": 25,
+          "unique_vehicle_ids": 71,
+          "video_size_gb": 1.283
+        }
+      },
+      "total_video_size_gb": 3.05,
+      "unique_vehicle_ids": 184,
+      "multi_camera_vehicle_ids": 184,
+      "num_camera_tracklets": 808,
+      "total_annotated_boxes": 67947,
+      "tracklet_length_frames": {
+        "min": 1,
+        "avg": 84.09,
+        "max": 1946
+      }
+    },
+    "validation": {
+      "exists": true,
+      "scenarios": {
+        "S02": {
+          "num_cameras": 4,
+          "cameras": [
+            "c006",
+            "c007",
+            "c008",
+            "c009"
+          ],
+          "num_videos": 4,
+          "num_gt_files": 4,
+          "unique_vehicle_ids": 145,
+          "video_size_gb": 0.953
+        },
+        "S05": {
+          "num_cameras": 19,
+          "cameras": [
+            "c010",
+            "c016",
+            "c017",
+            "c018",
+            "c019",
+            "c020",
+            "c021",
+            "c022",
+            "c023",
+            "c024",
+            "c025",
+            "c026",
+            "c027",
+            "c028",
+            "c029",
+            "c033",
+            "c034",
+            "c035",
+            "c036"
+          ],
+          "num_videos": 19,
+          "num_gt_files": 19,
+          "unique_vehicle_ids": 337,
+          "video_size_gb": 10.817
+        }
+      },
+      "total_video_size_gb": 11.77,
+      "unique_vehicle_ids": 482,
+      "multi_camera_vehicle_ids": 482,
+      "num_camera_tracklets": 2229,
+      "total_annotated_boxes": 185427,
+      "tracklet_length_frames": {
+        "min": 1,
+        "avg": 83.19,
+        "max": 3620
+      }
+    },
+    "test": {
+      "exists": true,
+      "scenarios": {
+        "S06": {
+          "num_cameras": 6,
+          "cameras": [
+            "c041",
+            "c042",
+            "c043",
+            "c044",
+            "c045",
+            "c046"
+          ],
+          "num_videos": 6,
+          "num_gt_files": 0,
+          "unique_vehicle_ids": 0,
+          "video_size_gb": 0.612
+        }
+      },
+      "total_video_size_gb": 0.612,
+      "unique_vehicle_ids": 0,
+      "multi_camera_vehicle_ids": 0,
+      "num_camera_tracklets": 0,
+      "total_annotated_boxes": 0,
+      "tracklet_length_frames": {
+        "min": 0,
+        "avg": 0.0,
+        "max": 0
+      }
+    }
+  },
+  "leakage_checks": {
+    "train_val_vehicle_id_overlap_count": 0,
+    "train_val_vehicle_id_overlap_ids": [],
+    "shared_physical_camera_names_train_val": [
+      "c010",
+      "c016",
+      "c017",
+      "c018",
+      "c019",
+      "c020",
+      "c021",
+      "c022",
+      "c023",
+      "c024",
+      "c025",
+      "c026",
+      "c027",
+      "c028",
+      "c029",
+      "c033",
+      "c034",
+      "c035",
+      "c036"
+    ],
+    "note": "Vehicle IDs are disjoint between train and validation. Some physical camera IDs (c010, c016-c036) appear in both S03/S04 (train) and S05 (validation) at different recording times; never mix validation frames into SSL training."
+  }
+}

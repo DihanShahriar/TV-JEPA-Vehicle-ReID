@@ -19,18 +19,19 @@ def nt_xent_loss(z1: torch.Tensor, z2: torch.Tensor, temperature: float = 0.1) -
     z2 = F.normalize(z2.float(), p=2, dim=-1)
     reps = torch.cat([z1, z2], dim=0)  # (2B, D)
 
-    sim = torch.matmul(reps, reps.T) / temperature
-    mask = torch.eye(2 * bsz, dtype=torch.bool, device=sim.device)
-    sim = sim.masked_fill(mask, -1e9)
+    with torch.amp.autocast("cuda", enabled=False):
+        sim = torch.matmul(reps.float(), reps.float().T) / temperature
+        mask = torch.eye(2 * bsz, dtype=torch.bool, device=sim.device)
+        sim = sim.masked_fill(mask, torch.finfo(sim.dtype).min)
 
-    targets = torch.cat(
-        [
-            torch.arange(bsz, 2 * bsz, device=sim.device),
-            torch.arange(0, bsz, device=sim.device),
-        ],
-        dim=0,
-    )
-    return F.cross_entropy(sim, targets)
+        targets = torch.cat(
+            [
+                torch.arange(bsz, 2 * bsz, device=sim.device),
+                torch.arange(0, bsz, device=sim.device),
+            ],
+            dim=0,
+        )
+        return F.cross_entropy(sim, targets)
 
 
 def cosine_lr_with_warmup(

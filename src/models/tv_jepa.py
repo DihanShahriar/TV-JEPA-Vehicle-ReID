@@ -430,7 +430,7 @@ class TVJEPA(nn.Module):
 
         attn_logits = self.pool_attn(tokens).squeeze(-1)  # (B, N)
         if pad_mask is not None:
-            attn_logits = attn_logits.masked_fill(pad_mask, -1e9)
+            attn_logits = attn_logits.masked_fill(pad_mask, torch.finfo(attn_logits.dtype).min)
         attn_weights = torch.softmax(attn_logits, dim=-1).unsqueeze(-1)
         pooled = torch.sum(tokens * attn_weights, dim=1)
 

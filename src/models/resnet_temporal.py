@@ -56,7 +56,7 @@ class ResNet50TemporalPool(nn.Module):
 
         assert self.attn_layer is not None
         logits = self.attn_layer(frame_feats).squeeze(-1)
-        logits = logits.masked_fill(~valid_mask, -1e9)
+        logits = logits.masked_fill(~valid_mask, torch.finfo(logits.dtype).min)
         attn = torch.softmax(logits, dim=-1).unsqueeze(-1)
         return torch.sum(frame_feats * attn, dim=1)
 

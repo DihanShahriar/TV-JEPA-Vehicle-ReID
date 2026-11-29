@@ -59,14 +59,14 @@ All models output L2-normalized `256`-D vehicle tracklet embeddings and are trai
    - Torchvision 3D ResNet-18 (`r3d_18`) trained self-supervised on spatiotemporal tracklet sub-clips using the same SSL pair augmentation protocol for fair comparison.
 
 ## 4. Phase 4 — Training Pipeline & Colab T4 Optimization
-- Implement `src/training/trainer.py` & `src/training/ssl_losses.py`:
+- [x] Implement `src/training/trainer.py`, `src/training/dataset.py`, & `src/training/ssl_losses.py`:
   - Mixed precision (`torch.cuda.amp`), gradient clipping, cosine LR + warmup, EMA momentum schedule.
   - Periodic checkpointing to local/Google Drive (`checkpoints/<model_name>/best.pt`, `last.pt`).
   - Save real training loss curves to `results/training_history_<model>.json`.
-- Build `notebooks/tv_jepa_colab.ipynb` linked with Google Drive for one-click T4 training & evaluation.
+- [x] Build `notebooks/tv_jepa_colab.ipynb` & `src/training/benchmark_gpu.py` linked with Google Drive for one-click T4 benchmarking, training & evaluation.
 
 ## 5. Phase 5 — Evaluation & Fair 3-Model Benchmark
-- Implement `src/evaluation/metrics.py` & `src/evaluation/benchmark.py`:
+- [x] Implement `src/evaluation/metrics.py` & `src/evaluation/benchmark.py`:
   - **Strict Query / Gallery Separation on `validation` (`S02` + `S05`, 482 IDs):** Partition evaluation tracklets into explicit, disjoint **Query** and **Gallery** sets (never mixing `train` or `test`, and ensuring no query tracklet appears in the gallery). For each query tracklet from camera $c$, rank only gallery tracklets from different cameras ($c' \neq c$) by cosine similarity so same-camera tracklets are excluded.
   - Report **Rank-1**, **Rank-5**, **mAP**, parameter count, and **inference time (ms / tracklet)** with GPU warmup & synchronization.
   - Save verified results to `results/benchmark_results.json` and comparison charts (never fabricated).

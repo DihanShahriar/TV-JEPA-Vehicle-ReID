@@ -1,0 +1,58 @@
+{
+  "validation_manifest": "/content/val_data/manifest.json",
+  "device": "cuda",
+  "amp_enabled": true,
+  "exclude_same_camera": true,
+  "window_frames": 16,
+  "image_size": 128,
+  "models": {
+    "tv_jepa": {
+      "rank1": 0.014989,
+      "rank5": 0.034261,
+      "rank10": 0.053533,
+      "mAP": 0.015093,
+      "num_valid_queries": 467,
+      "num_skipped_queries": 0,
+      "num_gallery": 1469,
+      "max_rank_evaluated": 10,
+      "inference_time_ms_per_tracklet": 25.1723,
+      "checkpoint": "/content/drive/MyDrive/TV-JEPA-Vehicle-ReID/checkpoints/tv_jepa/best.pt",
+      "parameters": {
+        "total": 12325313,
+        "trainable": 7160001
+      }
+    },
+    "resnet50_temporal": {
+      "rank1": 0.053533,
+      "rank5": 0.115632,
+      "rank10": 0.167024,
+      "mAP": 0.030884,
+      "num_valid_queries": 467,
+      "num_skipped_queries": 0,
+      "num_gallery": 1469,
+      "max_rank_evaluated": 10,
+      "inference_time_ms_per_tracklet": 28.9157,
+      "checkpoint": "/content/drive/MyDrive/TV-JEPA-Vehicle-ReID/checkpoints/resnet50_temporal/best.pt",
+      "parameters": {
+        "total": 24689472,
+        "trainable": 24689472
+      }
+    },
+    "r3d_18": {
+      "rank1": 0.021413,
+      "rank5": 0.06424,
+      "rank10": 0.126338,
+      "mAP": 0.033373,
+      "num_valid_queries": 467,
+      "num_skipped_queries": 0,
+      "num_gallery": 1469,
+      "max_rank_evaluated": 10,
+      "inference_time_ms_per_tracklet": 28.029,
+      "checkpoint": "/content/drive/MyDrive/TV-JEPA-Vehicle-ReID/checkpoints/r3d_18/best.pt",
+      "parameters": {
+        "total": 33561280,
+        "trainable": 33561280
+      }
+    }
+  }
+}
